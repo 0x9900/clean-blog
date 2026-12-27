@@ -19,7 +19,7 @@
   --bg-menu: #050505;
   --text-color: #303030;
   --text-color-dim: #898989;
-  --head-color: #606060;
+  --head-color: #4a4a4a;
   --text-header: #eaeaea;
   --link-color: #558;
   --link-bg-color: #e7e7e7;
@@ -38,7 +38,20 @@
   --admonition-mix: white;
   --letter-bg: #efe;
   --draw-bg: #eee;
-  --hr-color: #005;
+  --hr-color: #9b8a5c;
+
+  /* Pagefind - light theme */
+  --pf-text: var(--text-color);
+  --pf-text-secondary: var(--text-color-dim);
+  --pf-text-muted: var(--text-color-dim);
+  --pf-background: var(--bg-color);
+  --pf-border: var(--shadow-color);
+  --pf-border-focus: #999999;
+  --pf-skeleton: #eeeeee;
+  --pf-skeleton-shine: #f5f5f5;
+  --pf-hover: #f5f5f5;
+  --pf-mark: var(--link-color);
+  --pf-scroll-shadow: rgba(0, 0, 0, 0.08);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -46,7 +59,7 @@
     --bg-color: #16161a;
     --text-color: #c9c9c9;
     --text-color-dim: #575757;
-    --head-color: #9a9a9a;
+    --head-color: #cacaca;
     --link-color: #9b9ee6;
     --link-bg-color: #2b2b3a;
     --quote-color: #9b9ee6;
@@ -59,45 +72,19 @@
     --admonition-mix: #1a1a1a;
     --letter-bg: #454;
     --draw-bg: #999;
-  }
-}
 
-/* manual override for a theme-toggle button, document.documentElement.dataset.theme = "dark" */
-[data-theme="dark"] {
-  --bg-color: #16161a;
-  --text-color: #c9c9c9;
-  --text-color-dim: #575757;
-  --head-color: #9a9a9a;
-  --link-color: #9b9ee6;
-  --link-bg-color: #2b2b3a;
-  --quote-color: #9b9ee6;
-  --select-color: #fff;
-  --select-bg: #046478;
-  --code-bg: #3a252a;
-  --hr-color: #b98a5c;
-  --shadow-color: #3a3a3a;
-  --table-th-bg: #2a2a2a;
-  --admonition-mix: #1a1a1a;
-  --letter-bg: #454;
-  --draw-bg: #999;
-}
-[data-theme="light"] {
-  --bg-color: #fff;
-  --text-color: #303030;
-  --text-color-dim: #898989;
-  --head-color: #606060;
-  --link-color: #558;
-  --link-bg-color: #e7e7e7;
-  --quote-color: #558;
-  --select-color: #eee;
-  --select-bg: #0085a1;
-  --code-bg: #ebd2d8;
-  --hr-color: #005;
-  --shadow-color: #cecece;
-  --table-th-bg: #d6d6d6;
-  --admonition-mix: white;
-  --letter-bg: #efe;
-  --draw-bg: #eee;
+    --pf-text: var(--text-color);
+    --pf-text-secondary: var(--text-color-dim);
+    --pf-text-muted: var(--text-color-dim);
+    --pf-background: var(--bg-color);
+    --pf-border: var(--shadow-color);
+    --pf-border-focus: #666666;
+    --pf-skeleton: #333333;
+    --pf-skeleton-shine: #444444;
+    --pf-hover: #333333;
+    --pf-mark: var(--link-color);
+    --pf-scroll-shadow: rgba(255, 255, 255, 0.1);
+  }
 }
 
 body {
