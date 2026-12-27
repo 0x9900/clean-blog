@@ -5,7 +5,6 @@
   {% block head %}
     <title>{% block title %}{{ SITENAME }}{% endblock title %}</title>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {% if FEED_ALL_ATOM %}
         <link href="{{ FEED_DOMAIN }}/{{ FEED_ALL_ATOM }}" type="application/atom+xml" rel="alternate" title="{{ SITENAME }} Full Atom Feed">
@@ -31,7 +30,6 @@
     {% if TAG_FEED_RSS and tag %}
         <link href="{{ FEED_DOMAIN }}/{{ TAG_FEED_RSS|format(slug=tag.slug) }}" type="application/rss+xml" rel="alternate" title="{{ SITENAME }} Tags RSS Feed" />
     {% endif %}
-
     <!-- Pagefind css should be loaded before anything else -->
     <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
     <!-- Bootstrap Core CSS -->
@@ -48,38 +46,31 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/fontawesome.min.css" integrity="sha512-lauN4D/0AgFUGvmMR+knQnbOADyD/XuQ8VF18I8Ll0+TLvsujshyxvU+uzogmQbSq6qJd5jnUdYtK8ShxXMlSg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/solid.min.css" integrity="sha512-bdqdas3Yr82pkTg5i0X1gcAT3tBXz/8H3J1ec7RyEKAvr/YiSCJNV2dnkukmL8CicjKb9rxmd+ILK8Kg2o2wvQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/brands.min.css" integrity="sha512-7rXIvd/xj1FnI2zKQjjXzDFxC4twqBByp8yxOgEQJs4C/aNzNyoQsOO7VxH0RgYNhbAYLJLwzqslaP50KTTHIQ==" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-    <script type="module" src="/pagefind/pagefind-component-ui.js"></script>
-    <pagefind-modal></pagefind-modal>
-
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-        <script async src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-        <script async src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
-    <![endif]-->
   {% endblock head %}
   {% block opengraph %}
     <meta property="og:locale" content="{{ DEFAULT_LANG }}">
     <meta property="og:site_name" content="{{ SITENAME }}">
   {% endblock opengraph %}
 
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const trigger = document.getElementById('search-trigger');
+  {%- block style %}{% endblock -%}
 
-    trigger.addEventListener('click', (event) => {
-        event.preventDefault();
+  <script type="module" src="/pagefind/pagefind-component-ui.js"></script>
+  <script>
+      document.addEventListener('DOMContentLoaded', () => {
+          const trigger = document.getElementById('search-trigger');
 
-        const modal = document.querySelector('pagefind-modal');
-        modal.open();
-    });
-});
-</script>
+          trigger.addEventListener('click', (event) => {
+              event.preventDefault();
+
+              const modal = document.querySelector('pagefind-modal');
+              modal.open();
+          });
+      });
+  </script>
 </head>
 
 <body>
-
+    <pagefind-modal></pagefind-modal>
     <!-- Navigation -->
     <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
         <div class="container-fluid">
