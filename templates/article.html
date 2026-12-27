@@ -2,29 +2,17 @@
 {% block title %}{{ article.title }} - {{ SITENAME }}{% endblock %}
 {% block head %}
   {{ super() }}
+  <link rel="canonical" href="https://{{ SITENAME }}/{{ article.url }}/">
   {% if article.keywords %}
     <meta name="keywords" content="{{ article.keywords }}">
   {% endif %}
   {% if article.description %}
-    <meta name="description" content="{{article.description}}">
+    <meta name="description" content="{{ article.description }}">
   {% endif %}
   {% for tag in article.tags %}
-    <meta name="tags" content="{{tag}}">
+    <meta name="tags" content="{{ tag }}">
   {% endfor %}
     <meta name="spath" content="{{ article.relative_source_path }}">
-
-  {% if article.style %}
-    <style>
-  {%- if article.style is string %}
-    {{ article.style }}
-  {% else %}
-  {% for line in article.style %}
-    {{ line }}
-  {% endfor %}
-  {% endif %}
-    </style>
-  {% endif %}
-
 {% endblock %}
 
 {% block opengraph %}
@@ -46,6 +34,20 @@
     <meta property="article:published_time" content="{{ article.date }}">
   {% if article.modified %}
     <meta property="article:modified_time" content="{{ article.modified }}">
+  {% endif %}
+{% endblock %}
+
+{% block style %}
+  {% if article.style %}
+    <style>
+  {%- if article.style is string %}
+    {{ article.style }}
+  {% else %}
+  {% for line in article.style %}
+    {{ line }}
+  {% endfor %}
+  {% endif %}
+    </style>
   {% endif %}
 {% endblock %}
 
@@ -81,7 +83,7 @@
 	{% if article.status.lower() == "draft" %}
 	<h1 class="draft">Draft</h1>
 	{% endif %}
-    <article>
+    <article data-pagefind-body>
         {{ article.content }}
     </article>
 
